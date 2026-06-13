@@ -1,0 +1,982 @@
+\documentclass[aps, prd, reprint, twocolumn, superscriptaddress]{revtex4-1}
+\usepackage{epsfig}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{bm}
+\usepackage{amssymb,amsmath,euscript,esint,mathtools}
+\usepackage{times}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage[english]{babel}
+\usepackage{epstopdf}
+\usepackage{multirow,makecell,array}
+\usepackage{cancel}
+\usepackage{float}
+\usepackage{braket}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\bibliographystyle{apsrev}
+%\graphicspath{ {./images/} }
+\definecolor{amendments}{rgb}{0.0, 0.0, 1.0}
+\newcommand{\am}[1]{{\color{amendments}{#1}}}
+
+\begin{document}
+\newcommand{\Br}[1]{(\ref{#1})}
+\newcommand{\Eq}[1]{Eq.~(\ref{#1})}
+\newcommand{\frc}[2]{\raisebox{1pt}{$#1$}/\raisebox{-1pt}{$#2$}}
+\newcommand{\frcc}[2]{\raisebox{0.3pt}{$#1$}/\raisebox{-0.3pt}{$#2$}}
+\newcommand{\frccc}[2]{\raisebox{1pt}{$#1$}\big/\raisebox{-1pt}{$#2$}}
+\newcommand{\RNumb}[1]{\uppercase\expandafter{\romannumeral #1\relax}}
+
+\title{Parity nonconservation in hyperfine transitions of hydrogen-like muonic atoms}
+\author{D. V. Chubukov}
+\email{dmitrybeat@gmail.com}
+\affiliation{Department of Physics, St. Petersburg State University, 7/9 Universitetskaya Naberezhnaya, St. Petersburg 199034, Russia}
+\author{M. I. Kuznetsov}
+\affiliation{School of Physics and Engineering, ITMO University, Kronverkskiy 49, St. Petersburg 197101, Russia}
+\author{I. A. Aleksandrov}
+\affiliation{Department of Physics, St. Petersburg State University, 7/9 Universitetskaya Naberezhnaya, St. Petersburg 199034, Russia}
+\affiliation{Ioffe Institute, Politekhnicheskaya Street 26, St. Petersburg 194021, Russia}
+
+\begin{abstract}
+
+ADD Abstract
+
+\end{abstract}
+ 
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}\label{sec:intro}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+The study of spatial parity nonconservation (PNC) effects in atomic systems provides a powerful low-energy probe of the electroweak sector of the Standard Model (SM) and of possible physics beyond it (``new physics'')~\cite{Gin04}. Following the discovery of weak neutral currents, extensive theoretical and experimental efforts were devoted to observing weak-interaction effects in atomic spectra. The extraction of SM parameters from atomic PNC experiments requires highly accurate theoretical calculations, since parity-violating electron--nucleus (e--N) interactions are short-ranged and are determined by the probability density of the unpaired electron at the nucleus. Consequently, reliable predictions must incorporate electron correlation and screening effects, as well as relativistic contributions such as the Breit interaction and radiative quantum electrodynamics (QED) corrections. Over the past decades, the inclusion of new corrections and the development of advanced many-body methods have led to substantial revisions of theoretical predictions and to improved agreement with experiment~\cite{Der00,John01,Kuch02,Mil02,Shab05}, with the current state-of-the-art calculations reaching a relative accuracy at the level of $\sim 0.3\%$~\cite{Shab05}.
+
+Low-energy atomic PNC experiments have been realized primarily via two approaches: measurements of circular dichroism in heavy atoms~\cite{Bouch74,Wood97}, and observations of parity-violating optical rotation in heavy atomic vapors~\cite{Khrip74,Bar78}. Atomic parity-violation experiments provide sensitive low-energy probes of possible extensions of the electroweak sector, including additional neutral gauge bosons. Phenomenological analyses have shown that measurements of atomic PNC place competitive constraints on the couplings and mass scale of hypothetical $Z^\prime$ bosons, complementary to those obtained at high-energy colliders~\cite{Marciano90,Langacker09,Gin04}.
+
+Despite these successes, the theoretical interpretation of PNC effects in heavy many-electron atoms remains challenging due to the complexity of many-body calculations. This has motivated the search for alternative atomic systems in which parity-violating effects of comparable magnitude may occur, while theoretical uncertainties are reduced. It has long been known that nuclear spin-independent PNC effects in neutral atoms scale strongly with the nuclear charge $Z$ \cite{Bouch74,Khrip91}. This scaling suggests few-electron heavy highly charged ions (HCI) as promising candidates, combining large effective nuclear charge with a relatively simpler correlation problem. Indeed, the possibility of observing PNC effects in He-like HCI was proposed already in the 1970s \cite{Gor74}, motivated by level crossings of opposite parity at certain values of $Z$. Although numerous theoretical studies of PNC in HCI have been carried out over the past decades (see, e.g., Ref.~\cite{Bond18} and references therein), no experimental observation has yet been reported.
+
+In this context, muonic atoms represent a qualitatively different and largely unexplored class of exotic bound systems for studies of PNC effects. In a muonic atom, a negative muon replaces an electron, leading to a substantial reduction of the characteristic atomic length scale due to the large muon mass. As a result, the muon wave function strongly penetrates the nuclear region, which enhances the sensitivity to short-range electroweak interactions. In most cases, a muonic atom can be treated to a good approximation as a hydrogen-like system, since the muon--electron interaction is strongly suppressed. These properties suggest that parity-violating lepton--nucleon interactions in muonic atoms may be significantly enhanced compared to ordinary electronic atoms, opening the possibility of studying PNC effects in relatively light atomic systems where theoretical uncertainties associated with many-electron correlations are absent or strongly reduced.
+
+Muonic atoms constitute a unique class of exotic bound systems that play an
+important role in modern precision studies of bound-state QED, nuclear structure, and fundamental constants. The large muon mass leads to an enhanced sensitivity of fine and hyperfine energy levels to nuclear size and polarizability, recoil effects, vacuum polarization, and higher-order QED contributions. These features have been exploited in high-precision laser spectroscopy experiments of the CREMA collaboration, which measured Lamb shifts and hyperfine splittings in muonic hydrogen and helium and revealed the proton charge radius puzzle \cite{Pohl10,Antognini13,Krauth21,Antognini22}. The resulting
+experimental progress has stimulated extensive theoretical work aimed at
+improving calculations of energy levels in muonic systems~\cite{Safronova18,Pachucki24,Adkins24,Ji18}. In parallel, renewed experimental interest
+in muonic atoms is driven by advances in intense muon sources, beam manipulation,
+and laser and microwave spectroscopy, motivating ongoing and planned programs at
+PSI, J-PARC, and other facilities~\cite{Corringe15,Strasser25}.
+
+
+Despite extensive experimental and theoretical activity, only a limited number of works have addressed parity-violating effects in bound muonic systems. Early theoretical studies focused on weak-interaction-induced phenomena specific to muonic atoms, such as the mixing of opposite-parity muonic states, the appearance of otherwise forbidden electromagnetic transitions, and parity-violating asymmetries in radiative decay processes \cite{Faifman80,FeinbergChen74}. In particular, parity-violating contributions to one- and two-photon transitions between low-lying muonic states were analyzed within the framework of neutral-current interactions. These studies explored observables related primarily to transition rates and decay asymmetries, rather than to coherent light--matter interaction effects.
+
+Subsequent works considered parity-violating lepton--nucleon interactions in muonic atoms within more general theoretical frameworks, including effective field theory descriptions and scenarios involving physics beyond the Standard Model \cite{Bern92,McKeen12}. In these studies, the proposed signatures of parity nonconservation typically involved energy shifts, level mixing, or decay observables. More recently, renewed interest in this direction has been reflected in conference reports and overview contributions discussing possible parity-violating effects in muonic systems \cite{Kanda22}. Nevertheless, these investigations have remained largely theoretical, and no dedicated experimental program aimed at observing parity nonconservation in muonic atoms has yet been realized.
+
+A major obstacle to such experiments is the short lifetime of the muon, which severely limits the available time for precision spectroscopy or detailed studies of radiative decay processes. This constraint makes many conventional spectroscopic approaches difficult to implement in muonic systems. As a result, there is a strong motivation to identify parity-violating observables and experimental schemes that are compatible with transient interactions and do not rely on long interrogation times.
+
+Recent advances in intense muon sources, beam manipulation techniques, and laser-based spectroscopy motivate a re-examination of parity nonconservation in muonic atoms from the perspective of experimentally accessible transitions. In particular, metastable low-lying muonic states with well-resolved hyperfine structure provide favorable conditions for combining enhanced weak-interaction effects with realistic detection schemes based on photon observables. This opens the possibility of probing parity violation in muonic atoms using coherent light--matter interaction effects, such as those considered in the present work.
+
+
+
+
+
+
+
+
+In the present work, we focus on the hyperfine transition between the $F=0$ and $F=1$ components of the metastable $2s_{1/2}$ state in hydrogen-like muonic atoms with a nucleus of spin $I=1/2$. This choice is motivated by the relatively small Lamb shift between the $2s$ and $2p_{1/2}$ levels, which enhances the weak-interaction-induced admixture of opposite-parity states, as well as by the fact that for nuclear charges $Z \approx 6$--7 the corresponding hyperfine splitting lies in a frequency range accessible to modern laser systems. These features make the $2s_{1/2}$ hyperfine transition a favorable candidate for the observation of PNC effects in muonic atoms.
+
+
+Muonic atoms are formed when a negative muon, slowed down in matter, is captured by an atomic nucleus and subsequently cascades toward low-lying bound states through a sequence of Auger and radiative transitions \cite{Ponom73}. During this cascade, a finite fraction of muons reaches the metastable $2s$ state before decaying or being transferred to the ground $1s$ state. For light hydrogen-like muonic atoms, the population of the $2s$ level is non-negligible and typically amounts to a few percent \cite{Adamczak01,Pohl13}, while the majority of muons ultimately populate the $1s$ state \cite{Adamczak01,Pohl13}. The $2s$ state is particularly favorable for PNC studies: the Lamb shift between the $2s$ and $2p_{1/2}$ levels is relatively small, enhancing the weak-interaction-induced mixing of opposite-parity states, while the hyperfine splitting of the $2s_{1/2}$ state for nuclei with charge $Z \approx 6$--7 lies in a frequency range accessible to modern laser systems.
+
+An important constraint for experiments with muonic atoms is imposed by the
+finite muon lifetime, $\tau_\mu \simeq 2.2~\mu\mathrm{s}$ \cite{PDG20}, which also
+sets the characteristic lifetime of the muonic atom itself. This naturally
+motivates an experimental scheme based on a short-time interaction of a beam of
+hydrogen-like muonic atoms with a laser or microwave field inside a high-$Q$
+cavity. In such a geometry, the interaction time in the region where the muonic
+atom beam intersects the electromagnetic field is comparable to, or shorter
+than, the muon lifetime and is therefore fully compatible with the temporal
+constraints of the system. Since the PNC observable considered in this work is
+carried by the photon, for example through a parity-violating rotation of the
+polarization plane, the subsequent evolution of the muonic atom after the
+interaction is not essential; only the finite interaction region where the
+atom--photon coupling occurs is relevant.
+
+The proposed cavity-based scheme is conceptually related to intracavity
+absorption and polarization-rotation techniques that have been extensively
+discussed in the context of parity-violating and $\mathcal{P},\mathcal{T}$-odd
+effects in atomic and molecular systems
+\cite{Baev99,Boug14,Dur10}. In particular, cavity-enhanced polarimetry has been
+shown to provide near shot-noise-limited sensitivity to extremely small optical
+rotation signals. Extensions of these ideas to experiments involving atomic or
+molecular beams intersecting a laser field have been analyzed in detail,
+including the role of transit-time effects, statistical sensitivity, and
+systematic uncertainties
+\cite{Atoms19,Chub17,Chub23,Chekhovskoi23}. These developments indicate
+that cavity-enhanced schemes with crossed beams are well suited for precision
+measurements constrained by short interaction times.
+
+The main goals of this paper are to calculate parity nonconservation effects in
+the $2s_{1/2}$ hyperfine transition of hydrogen-like muonic atoms, to analyze
+their dependence on nuclear charge and spin, and to develop a realistic
+theoretical model of a cavity-based experiment for their observation. Muonic
+atoms thus provide a promising and largely unexplored platform for precision
+tests of fundamental symmetries and low-energy electroweak interactions,
+complementary to existing atomic and molecular PNC studies.
+
+Throughout the text, we employ the relativistic units $\hbar=c=1$ ($\hbar$ is the Planck constant, $c$ is the speed of light). The charge units correspond to $\alpha = e^2/(4 \pi)\approx 1/137$ ($e>0$ is the elementary charge, $\alpha$ is the fine-structure constant).
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Mechanism of parity nonconservation in hyperfine transitions}\label{sec:pnc}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Estimate of the $2s_{1/2}$ hyperfine splitting}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In the present work we focus on the hyperfine transition between the
+$F=0$ and $F=1$ components of the metastable $2s_{1/2}$ state in
+hydrogen-like muonic atoms with nuclear spin $I=1/2$.
+An important practical consideration are the stable nuclei and the transition frequency, which must lie in a range accessible to modern lasers.
+
+The hyperfine splitting of the $2s_{1/2}$ state in a muonic atom scales
+approximately as $Z^3$ and is strongly enhanced compared to ordinary
+electronic atoms due to the large muon mass. It should be noted that the hyperfine splitting scales as $1/n^3$, where $n$ is the principal quantum number.
+For the $2s_{1/2}$ state considered here, this leads to an additional
+reduction of the transition frequency by a factor of $8$ compared to the
+ground state.
+
+For an order-of-magnitude estimate, it is sufficient to consider the
+nonrelativistic expression (the so-called Fermi formula) for the hyperfine splitting of the $2s$
+state in a hydrogen-like muonic atom with a stable pointlike nucleus with nuclear spin $I=1/2$:
+\begin{equation}
+\Delta E_{\mathrm{HFS}}(2s)
+=
+\frac{1}{3}\,
+Z^3 \alpha^4\,
+\frac{m_\mu^2}{m_p}\,
+\frac{\mu_I}{\mu_N} ,
+\label{eq:HFS_Fermi}
+\end{equation}
+where $\mu_I$ is the nuclear magnetic moment,  $\mu_N$ is the nuclear magneton; $m_\mu$ and $m_p$ are the muon and proton masses, respectively. Equation~(\ref{eq:HFS_Fermi}) is used here solely to estimate the
+typical frequency range of the $2s_{1/2}$ hyperfine transition.
+Relativistic, finite-nuclear-size, and QED corrections, which are
+important for high-precision calculations in muonic atoms, are not
+included at this stage.
+The corresponding estimated wavelengths for different stable isotops are listed in Table~\ref{tab:HFS_lambda}.
+
+
+\begin{table}[t]
+\centering
+\caption{Estimated wavelengths of the hyperfine transition
+$2s_{1/2}(F=0 \rightarrow F=1)$ in hydrogen-like muonic atoms
+with stable nuclei of spin $I=1/2$.
+The estimates are based on the nonrelativistic Fermi formula
+for a point-like nucleus. The $\mu_I/\mu_N$ values are taken from Refs.~\cite{Radzig85,Stone05}.}
+\label{tab:HFS_lambda}
+\begin{tabular}{lccc}
+\hline\hline
+Isotope & $Z$ & $\mu_I/\mu_N$ & $\lambda_{\mathrm{HFS}}$ (nm) \\
+\hline
+$^{3}$He   & 2  & $-2.1275$ & $6512$ \\
+$^{13}$C  & 6  & $+0.7024$ & $731$ \\
+$^{15}$N  & 7  & $-0.2832$ & $1138$ \\
+$^{19}$F  & 9  & $+2.6289$ & $58$ \\
+$^{29}$Si & 14 & $-0.5553$ & $72$ \\
+$^{31}$P  & 15 & $+1.1316$ & $29$ \\
+$^{57}$Fe & 26 & $+0.0906$ & $70$ \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+
+As seen from Table~\ref{tab:HFS_lambda}, the hyperfine transition wavelength
+decreases rapidly with increasing nuclear charge $Z$.
+For light nuclei with $Z \simeq 6$--7, corresponding to carbon and nitrogen,
+the transition falls into the optical and near infrared range, which is well covered by existing laser technologies. This observation motivates our focus on muonic atoms with $Z \approx 6$--7
+in the subsequent analysis. This choice thus represents a compromise between
+experimental accessibility of the hyperfine transition and
+theoretical advantages of relatively light nuclei, for which nuclear
+structure uncertainties remain under good control. In the following, we adopt this range of nuclear charges as a
+reference case for the quantitative analysis of parity
+nonconservation effects.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Parity-Nonconserving Interaction}\label{sec:pnc}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+The parity-nonconserving interaction between a lepton and the nucleus in an atom can be separated into nuclear spin-independent (SI) and nuclear spin-dependent (SD) contributions. The dominant part of the SI PNC interaction arises from the vector coupling of the lepton axial current to the vector weak charge of the nucleus and is described, in the one-boson-exchange approximation, by the effective Hamiltonian
+%
+\begin{equation}
+H_{\mathrm{PNC}}^{\mathrm{SI}}
+=
+-\frac{G_F}{2\sqrt{2}}\, Q_W\, \gamma_5\, \rho(\bf{r}),
+\label{eq:H_SI}
+\end{equation}
+%
+where  $G_F=1.027 \times 10^{-5} \hbar c \left(\frac{\hbar}{m_p c}\right)^2 = 2.22249 \times 10^{-14} \, \text{a.u.}$ is the Fermi coupling constant, $\gamma_5= - (??????)$ is the Dirac matrix acting on the lepton wave function, and $\rho(\bf{r})$ is the normalized nuclear density. The quantity $Q_W$ is the nuclear weak charge which is defined as follows:
+%
+ \begin{equation}
+ \label{Qw}
+ Q_W = -N +Z (1-4\sin^2{\theta_W}),
+ \end{equation}
+ %
+ where $N,Z$ are the numbers of neutrons and protons in a nucleus, respectively, and $\theta_W$ is the Weinberg angle (free parameter of the SM). For the purposes of this work, the Weinberg angle can be approximated as $\sin^2{\theta_W} \approx 0.23$ (ADD REFERENCE AND THE VALUE).
+
+
+The SI PNC interaction does not depend explicitly on the nuclear spin and therefore does not directly couple different hyperfine components of a given atomic level. As a result, for transitions between hyperfine sublevels between the $F=0$ and $F=1$ states of the same muonic level, the contribution of $H_{\mathrm{PNC}}^{\mathrm{SI}}$ is expected to be strongly suppressed. In particular, in the absence of hyperfine-induced mixing, the SI PNC interaction gives identical energy shifts to all hyperfine components of a given fine-structure level and therefore does not contribute to hyperfine transition amplitudes at leading order.
+
+In the present work, we focus on the hyperfine transition within the metastable $2s_{1/2}$ state of a hydrogen-like muonic atom with nuclear spin $I=1/2$. Since this transition is intrinsically determined by the nuclear spin, the leading contribution to parity-violating effects is expected to originate from the nuclear spin-dependent PNC interaction, discussed in detail below. Nevertheless, for completeness and to validate these qualitative arguments, we explicitly evaluate the contribution of the SI PNC Hamiltonian to the considered transition and demonstrate numerically that it is indeed strongly suppressed compared to the spin-dependent contribution.
+
+
+
+Spin-dependent parity nonconservation (SD PNC) in hydrogenlike muonic atoms can be described by the effective Hamiltonian
+%
+\begin{equation}
+H^{\mathrm{SD}}_{\mathrm{PNC}}
+=
+\frac{G_F}{\sqrt{2}}\,
+\frac{\kappa}{I}\,
+(\boldsymbol{\alpha}\cdot\mathbf{I})\,
+\rho(\bf{r}),
+\label{eq:H_SD}
+\end{equation}
+%
+where $\boldsymbol{\alpha}$ are the Dirac matrices of the bound lepton, $\mathbf{I}$ is the nuclear spin. The dimensionless coupling constant $\kappa$ includes all spin-dependent weak-interaction effects. Following the standard classification~\cite{Ginges04,Khriplovich91}, $\kappa$ can be decomposed as
+%
+\begin{equation}
+\kappa = \kappa_a + \kappa_Z + \kappa_{\mathrm{hf}} .
+\label{eq:kappa_decomp}
+\end{equation}
+%
+The nuclear-structure-dependent contribution, $\kappa_a$, arises from the nuclear anapole moment generated by parity-violating nucleon--nucleon interactions. In simple nuclear shell model, the anapole contribution scales approximately as
+\begin{equation}
+\kappa_a \sim \frac{9}{10}\, g_N \, \frac{\alpha}{m_p r_0}\,\frac{\mu_I}{\mu_N}\, A^{2/3}\, \frac{K}{I+1},
+\label{eq:kappa_anapole}
+\end{equation}
+where $A$ is the number of nucleons, $r_0\simeq 1.2~\mathrm{fm}$, $K=\left(I+1/2\right)\left(-1\right)^{I+1/2-l}$ ($l$ is the orbital angular momentum of the unpaired nucleon), $g_N$ is an effective weak coupling constant of the unpaired nucleon ($g_N \sim 1$). This contribution grows with nuclear size and dominates the SD-PNC interaction in heavy nuclei.
+
+
+The term $\kappa_Z$ represents the direct contribution from neutral-current $Z$-boson exchange between the axial-vector current of the bound lepton and the vector current of the nucleus. In the nuclear shell model, this contribution is given by~\cite{Ginges04,Khriplovich91}
+%
+\begin{equation}
+\label{eq:kappa_Z}
+\kappa_Z= \frac{1/2-K}{I+1} C_2,
+\end{equation}
+%
+where $C_2$ is the coupling constant for the valence nucleon. For protons and neutrons it can be expressed as follows:
+\begin{equation}
+ \label{47}
+ C_{2p}=-C_{2n}= - \frac{\lambda}{2} \left(1-4 \sin^2{\theta_W}\right),
+\end{equation}
+where $\lambda \approx 1.25$.
+Unlike the anapole moment, $\kappa_Z$ does not exhibit any enhancement with $A$. Within the simple nuclear shell model, only the unpaired valence nucleon carrying the total nuclear spin $I$ contributes to $\kappa_Z$.
+
+The remaining contribution, $\kappa_{\mathrm{hf}}$, is induced by the combined action of the spin-independent PNC interaction and the hyperfine interaction and enters only in second order of perturbation theory. Parametrically, it can be estimated as (see, e.g., \cite{Gin04})
+\begin{equation}
+\kappa_{\mathrm{hf}} \sim - \frac{1}{3} \frac{Q_W}{A^{1/3}} \frac{\mu_I}{\mu_N}
+\frac{\alpha}{m_p r_0}.
+\label{eq:kappa_hf}
+\end{equation}
+
+
+
+For light nuclei with spin $I=1/2$ and $Z$=6--7, such as muonic carbon and nitrogen isotopes, we estimate $\kappa_a \sim 4\times 10^{-3}$, $\kappa_Z \sim 0.02$, and $\kappa_{\mathrm{hf}} \lesssim 10^{-3}$. Consequently, the SD-PNC interaction in these systems is dominated by the direct $Z$-boson exchange contribution, while nuclear-structure-dependent effects remain comparatively small.
+
+It is worth noting that a similar situation arises in few-body molecular systems.
+In particular, in the study of nuclear spin-dependent PNC effects in the
+rovibrational transitions of ortho-H$_2$, the dominant contribution was also
+found to originate from the direct neutral-current exchange between the lepton
+and the nucleus~\cite{Chubukov20}.
+
+
+This situation is in contrast to heavy electronic atoms such as Cs and Tl, where the anapole moment provides the dominant contribution to $\kappa$, and the extraction of $\kappa_Z$ is obscured by substantial nuclear and many-body uncertainties. Hydrogenlike muonic atoms with light nuclei thus offer a uniquely clean and theoretically controlled environment for isolating and testing the fundamental spin-dependent neutral-current interaction predicted by the Standard Model, with minimal contamination from poorly known nuclear-structure effects.
+
+
+
+
+\subsection{Degree of Parity Violation}
+
+
+We consider PNC effects in radiative transitions between hyperfine components of the same muonic state. The interference between the dominant magnetic-dipole (M1) amplitude and the weak-induced electric-dipole (E1) amplitude leads to a measurable PNC effect, characterized by the degree of parity nonconservation for this transition, defined as the relative difference in transition probabilities for opposite photon helicities. As a result, the absorption (or emission) rate can be written in the form
+\begin{equation}
+\label{eq:prob}
+W = W_0
+\left[
+1 + \mathcal{P} \,
+(\boldsymbol{s_{\text{ph}}} \cdot \boldsymbol{\nu})
+\right],
+\end{equation}
+where $W_0$ is the total parity-conserving rate, and
+$\mathcal{P}$ is a dimensionless coefficient characterizing the degree
+of parity violation in the transition. Also here $\boldsymbol{s}_{\text{ph}} = i \left[\boldsymbol{e} \times \boldsymbol{e}^{*}\right]$  is the photon spin, $\boldsymbol{\nu}$ is the photon emission direction, $\boldsymbol{e}$ is the photon polarization. The pseudoscalar term $(\boldsymbol{s_{\text{ph}}} \cdot \boldsymbol{\nu})$ changes sign under spatial inversion and therefore represents
+a direct manifestation of parity nonconservation.
+
+To obtain the expression for the PNC degree, we consider the interaction of an atom with a monochromatic electromagnetic field. The transition probability between an initial state
+$| i \rangle = | \gamma F_i M_i \rangle$
+and a final state
+$| f \rangle = | \gamma F_f M_f \rangle$
+is determined by the transition amplitude
+\begin{equation}
+\mathcal{M}_{fi} = \langle f | \hat{H}_{\mathrm{int}} | i \rangle ,
+\end{equation}
+where $\hat{H}_{\mathrm{int}}$ is the interaction Hamiltonian with the radiation
+field, $\gamma$ denotes all additional quantum numbers
+required to specify the state uniquely.
+
+
+Let the initial and final states be
+\(
+| i \rangle = | n \kappa F_i M_i \rangle
+\)
+and
+\(
+| f \rangle = | n \kappa F_f M_f \rangle,
+\)
+where
+\(
+\mathbf F = \mathbf J + \mathbf I
+\)
+is the total angular momentum including the nuclear spin.
+For hyperfine transitions within the same relativistic state,
+the leading parity-allowed contribution is of magnetic-dipole (M1) type.
+
+In the presence of weak interactions, opposite-parity states
+\(
+| n \kappa' F M \rangle
+\)
+are admixed to the initial and final states.
+As a result, an additional parity-violating electric-dipole (E1) amplitude
+appears.
+The total transition amplitude can therefore be written as
+\begin{equation}
+\mathcal{M}_{fi}
+=
+\mathcal{M}_{fi}^{(M1)}
++
+\mathcal{M}_{fi, \mathrm{PNC}}^{(E1)}+\dots.
+\end{equation}
+
+
+One can expand the interaction Hamiltonian in electromagnetic multipoles and keep the
+leading contributions relevant for our transition. Since the overall normalization factors do not affect the quantities of interest in the present work, we define the multipole operators up to constant prefactors. For a photon with wave vector $\mathbf k$ and polarization vector
+$\boldsymbol{\epsilon}$, the corresponding operators can be written as
+\begin{align}
+\hat{H}_{E1} &= \frac{g_0(\omega_0r)}{4\pi}\omega_0\left(\boldsymbol{\epsilon} \cdot \mathbf{d}\right),   \label{HE1}
+\\
+\hat{H}_{M1} &= \frac{3g_1(\omega_0 r)}{4\pi \omega_0 r}[\mathbf k \times \boldsymbol{\epsilon}] \cdot \bm{\mu},
+\end{align}
+where $g_l (x)$ is the spherical Bessel function which is connected with the Bessel function $J_k(x)$ via $g_l(x) = (2\pi)^{3/2} x^{-1/2} J_{l+1/2} (x)$. Also, $\mathbf d$ and $\bm \mu$ are the relativistic electric and magnetic dipole operators, respectively: $\bm{d} = (-e)\bm{r}$, $\bm{\mu}=\frac{(-e)}{2} [\bm{r}\times \bm{\alpha}]$   
+Note that in Eq.~\eqref{HE1} we use the ansatz $\mathcal{M}_{fi}^{(E1)} = \langle f | \hat{H}_{E1} | i \rangle\sim  \langle f | (\boldsymbol{\alpha}\cdot \boldsymbol{\epsilon})  | i \rangle  \sim \langle f | ([ \hat{H}_D, \boldsymbol{r}]\cdot \boldsymbol{\epsilon})  | i \rangle \sim \langle f | ( \omega_0 (\boldsymbol{r}\cdot \boldsymbol{\epsilon}) | i \rangle $, where $\hat{H}_D$ is the Dirac Hamiltonian.
+
+The atomic states in the presence of parity nonconservation can be written as
+\begin{equation}
+| \widetilde{a} \rangle
+=
+| a \rangle
++
+\sum_n
+\frac{
+\langle n | \hat{H}_{\mathrm{PNC}} | a \rangle
+}{E_a - E_n}
+| n \rangle ,
+\end{equation}
+where the sum runs over states $|n\rangle$ of opposite parity.
+
+As a result, the parity-violating $E1$ amplitude arises in second-order perturbation theory
+and can be written as
+\begin{equation}
+\mathcal{M}_{fi,\mathrm{PNC}}^{(E1)}
+=
+\sum_n
+\left[
+\frac{
+\langle f | \hat{H}_{E1} | n \rangle
+\langle n | \hat{H}_{\mathrm{PNC}} | i \rangle
+}{E_i - E_n}
++
+\frac{
+\langle f | \hat{H}_{\mathrm{PNC}} | n \rangle
+\langle n | \hat{H}_{E1} | i \rangle
+}{E_f - E_n}
+\right],
+\end{equation}
+where the sum runs over intermediate states of opposite parity.
+
+ Let us denote the state $\ket{a}$ by the following quantum numbers: $\ket{a} = \ket{n_a\kappa_aJ_aF_aM_a}$, where $F_a, M_a$ are the total angular momentum of the state and its projection, correspondingly, $J_a$ is the total muonic momentum of the state, $\kappa_a= (-1)^{J_a+l+1/2} (J_a+1/2)$ is the relativistic quantum number determined by $J_a$ and the parity of the state $l_a$,  $n_a$ is the principal quantum number. Here we omit index $I_a$ (nuclear spin) since all matrix elements are diagonal in it.
+
+According to the $\mathcal{T}$-invariance of the theory, the total PNC matrix elements are purely imaginary~\cite{Khrip91}. After angular reduction, one can express these matrix elements in the following form:
+\begin{equation}
+\bra{a} \hat{H}_{\mathrm{PNC}} \ket{b} \equiv i G_{n_a\kappa_aJ_aF_a,n_b\kappa_bJ_bF_b } \delta_{F_aF_b} \delta_{M_aM_b} \delta_{\kappa_a \overline{\kappa_b}},
+\end{equation}
+%
+where $\overline{\kappa} = -\kappa$. Then, we follow the general approach developed in Sec.~5.2 of Ref.~\cite{Bond11}, adapting it to transitions between hyperfine components.
+The transition probability is proportional to the squared modulus of the total
+amplitude,
+\begin{equation}
+W \propto |\mathcal{M}_{fi}|^2
+=
+|\mathcal{M}^{(M1)}_{fi}|^2
++
+2 \, \mathrm{Re}
+\left(
+\mathcal{M}^{(M1)\,*}_{fi}
+\mathcal{M}^{(E1)}_{fi,\mathrm{PNC}}
+\right).
+\end{equation}
+
+The second term represents the interference of the parity-conserving $M1$
+amplitude with the parity-violating $E1$ amplitude and gives rise to PNC
+effects. After applying the Wigner-Eckart theorem and summation over projections $M_i$ and $M_f$, the interference term acquires a characteristic angular dependence and is proportional to  the pseudoscalar $(\boldsymbol{s_{\text{ph}}} \cdot \boldsymbol{\nu}) = \pm 1$, where $\boldsymbol{s_{\text{ph}}} = i \boldsymbol{\epsilon} \times \boldsymbol{\epsilon}^*$ is the photon spin. Thus, the equation~\Eq{eq:prob} is justified. And the degree of parity nonconservation $\mathcal{P}$ is determined by the ratio of the PNC-induced $E1$ amplitude to the dominant $M1$ amplitude:
+%
+%
+\begin{widetext}
+\begin{equation}
+\label{eq:PNC_degree}
+\mathcal{P} =  \frac{2\sum_n \bigg( \frac{\langle \gamma_f F_f \|  d \| \gamma_n F_i \rangle G_{\gamma_n F_i, \gamma_i F_i }}{E_i-E_n}  +  \frac{G_{\gamma_f F_f, \gamma_n F_f} \langle \gamma_n F_f \|  d \| \gamma_i F_i \rangle }{E_f-E_n}
+  \bigg)}{\langle \gamma_f F_f \|  \mu\| \gamma_i F_i \rangle} \equiv  \frac{2\langle \gamma_f F_f \| d^{\text{PNC}} \| \gamma_i F_i \rangle}{\langle \gamma_f F_f \| \mu\| \gamma_i F_i \rangle},
+\end{equation}
+\end{widetext}
+where $\langle ... \| ...d(\mu) \| .... \rangle$ are the reduced matrix elements of the electric (magnetic) dipole operators. In our case $F_f=1$, $F_i=0$; $\gamma_f, \gamma_i \leftrightarrow 2s_{1/2}$; $\gamma_n \leftrightarrow  np_{1/2}, np_{3/2}$.
+
+Detailed expressions for the reduced matrix elements of the SI
+and SD parity-violating $E1$ amplitudes can be found in Refs.~\cite{Porsev01,Johnson03}.
+For the SI amplitude we have
+\begin{widetext}
+\begin{eqnarray}
+\langle \gamma_f,F_f || d^{\rm PNC}_{\rm SI} || \gamma_i,F_i \rangle &=& -\frac{G_F}{2\sqrt{2}}\, Q_W\,
+(-1)^{I+F_i+J_f+1}
+\sqrt{(2F_f+1)(2F_i+1)}
+\begin{Bmatrix}
+J_i & J_f & 1 \\
+F_f & F_i & I
+\end{Bmatrix}
+ \nonumber \\
+&\times& \sum_n\left[
+\frac{
+\langle J_f ||  d || n,J_n\rangle
+\langle n,J_n || (\gamma_5/i)\, \rho(\boldsymbol{r}) || J_i\rangle
+}{
+E_i-E_n
+}
+\right.
+\left.
++
+\frac{
+\langle J_f || (\gamma_5/i)\, \rho(\boldsymbol{r}) || n,J_n\rangle
+\langle n,J_n ||  d || J_i\rangle
+}{
+E_f-E_n
+}
+\right].
+\label{eq:SI_PNC}
+\end{eqnarray}
+
+
+In our case $J_i=J_f=1/2\equiv J$. The sum runs over the states of odd parity with $J_n=1/2$ (pseudoscalar PNC operator cannot mix different $J$). For a Hermitian irreducible tensor operator $T^{(k)}$ of rank $k$,
+the reduced matrix elements satisfy the general symmetry relation
+%
+\begin{equation}
+\langle \gamma_a J_a
+||
+T^{(k)}
+||
+\gamma_b J_b
+\rangle
+=
+(-1)^{J_a-J_b}
+\left(
+\langle
+\gamma_b J_b
+||
+T^{(k)}
+||
+\gamma_a J_a
+\rangle
+\right)^{*},
+\label{eq:Hermitian_RME}
+\end{equation}
+%
+Then, since the PNC matrix element is purely imaginary, $\langle a ||  d || b\rangle \langle b || \gamma_5 || a\rangle= -\langle b ||  d || a\rangle \langle a ||  \gamma_5 || b\rangle $, and this leads to simplification of Eq.~\eqref{eq:SI_PNC}:
+
+\begin{eqnarray}
+\langle \gamma_fF_f || d^{\rm PNC}_{\rm SI} || \gamma_iF_i \rangle &=& -\frac{G_F}{2\sqrt{2}}\, Q_W\,
+(-1)^{I+F_i+J+1}
+\sqrt{(2F_f+1)(2F_i+1)}
+\begin{Bmatrix}
+J & J & 1 \\
+F_f & F_i & I
+\end{Bmatrix}
+ \nonumber \\
+&\times& \sum_n\left[
+\langle J ||   d || n,J_n\rangle
+\langle n,J_n || (\gamma_5/i)\, \rho(\boldsymbol{r}) || J\rangle
+  \left(\frac{1}{E_i-E_n}  - \frac{1}{E_f-E_n}\right)
+\right].
+\label{eq:SI_PNC2}
+\end{eqnarray}
+%
+From Eq.~\eqref{eq:SI_PNC2}, one can see that the SI amplitude has the additional suppression factor which for the first admixed state ($2s - 2p$) is $\Delta E_{\rm HFS} (2s) /\Delta E_{\rm Lamb} (2s-2p) \sim 10^{-2}$ for $Z=6,7$ (the Lamb shift values were taken from Ref.~\cite{}  {\bf{!!!!!}}). 
+
+In our case we rewrite Eq.~\eqref{eq:SI_PNC2} as follows
+\begin{align}
+\langle \gamma_f,F_f || d^{\rm PNC}_{\rm SI} || \gamma_i,F_i \rangle = -\frac{G_FQ_W}{4} \sum_n\left[
+\langle 1/2 ||  d || n,J_n\rangle
+\langle n,J_n || (\gamma_5/i)\, \rho(\boldsymbol{r}) || 1/2\rangle
+  \left(\frac{1}{E_i-E_n}  - \frac{1}{E_f-E_n}\right)
+\right].
+\label{eq:SI_PNC3}
+\end{align}
+
+
+For the SD PNC amplitude we have
+
+\begin{eqnarray}
+\langle \gamma_fF_f || d_{\rm SD} || \gamma_iF_i \rangle
+&=&
+\frac{G_F}{\sqrt{2}}
+\kappa
+\sqrt{
+\frac{
+(I+1)(2I+1)(2F_i+1)(2F_f+1)
+}{
+I
+}
+}
+\nonumber\\
+&\times& \sum_n
+\Bigg[
+(-1)^{J_f-J_i}
+\begin{Bmatrix}
+J_n & J_i & 1 \\
+I & I & F_i
+\end{Bmatrix}
+\begin{Bmatrix}
+J_n & J_f & 1 \\
+F_f & F_i & I
+\end{Bmatrix}
+\frac{
+\langle J_f ||  d || n,J_n\rangle
+\langle n,J_n || (\alpha/i) \rho (\boldsymbol{r})|| J_i\rangle
+}{
+E_n-E_i
+}
+\nonumber\\
+&+&
+(-1)^{F_f-F_i}
+\begin{Bmatrix}
+J_n & J_f & 1 \\
+I & I & F_f
+\end{Bmatrix}
+\begin{Bmatrix}
+J_n & J_i & 1 \\
+F_i & F_f & I
+\end{Bmatrix}
+\frac{
+\langle J_f || (\alpha/i) \rho (\boldsymbol{r})|| n,J_n\rangle
+\langle n,J_n || d || J_i\rangle
+}{
+E_n-E_f
+}
+\Bigg].
+\label{eq:SD_PNC}
+\end{eqnarray}
+The sum runs over the states of odd parity with $J_n=1/2,3/2$. For our case Eq.~\eqref{eq:SD_PNC} reads
+\begin{eqnarray}
+\langle \gamma_fF_f || d_{\rm SD} || \gamma_iF_i \rangle=
+\frac{G_F\kappa}{2\sqrt{6}} \sum_n
+\Bigg[
+\langle 1/2 ||  d || n,J_n\rangle
+\langle n,J_n || (\alpha/i) \rho (\boldsymbol{r})|| 1/2\rangle
+\left( s(J_n) \frac{1}{E_n-E_i} + k(J_n) \frac{1}{E_n-E_f}      \right)
+\Bigg],
+\label{eq:SD_PNC2}
+\end{eqnarray}
+where $s(1/2)=3$, $s(3/2)=0$, $k(1/2)=1$, and $k(3/2)=2$.
+
+For the reduced matrix element of the magnetic dipole operator, the following relation holds:  
+%
+\begin{equation}
+\langle \gamma_f F_f \| \mu\| \gamma_i F_i \rangle = (-1)^{I+F_i+J_f+1}
+\sqrt{(2F_f+1)(2F_i+1)}
+\begin{Bmatrix}
+J_i & J_f & 1 \\
+F_f & F_i & I
+\end{Bmatrix} 
+\langle J \| \mu\| J \rangle = \frac{\langle 1/2 \|  \mu\| 1/2 \rangle}{\sqrt{2}}.
+\end{equation}
+
+
+\end{widetext}
+
+
+
+
+
+
+Comment on E2 and comment on hfs in wf.
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Calculations and Results}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The muon wave function in a central field of the nucleus one can conveniently represents by
+\begin{equation}
+\psi_{n\kappa m}(\mathbf r)
+=
+\frac{1}{r}
+\begin{pmatrix}
+G_{n\kappa}(r)\,
+\Omega_{\kappa m}(\mathbf n)
+\\[6pt]
+i\,F_{n\kappa}(r)\,
+\Omega_{-\kappa m}(\mathbf n)
+\end{pmatrix},
+\label{eq:Dirac_wavefunction}
+\end{equation}
+%
+where $G_{n\kappa}(r)$ and $F_{n\kappa}(r)$ are the large and small
+radial components of the Dirac wave function, respectively, $\Omega_{\kappa m}(\mathbf n)$ are the spinor spherical harmonics. 
+
+Solving the Dirac equation -->  nucleus $\rho(\boldsymbol{r})$  and so on...
+Obtain energies $E_{n\kappa}$ and radial functions $G_{n\kappa}(r)$ and $F_{n\kappa}(r)$.
+
+
+Using the relativistic Fermi-Breit expression for the hyperfine magnetic dipole interaction operator one obtains the hyperfine correction to the Dirac energies
+
+\begin{widetext}
+%
+\begin{equation}
+\delta E^{\rm HFS}_{n\kappa J F} = \frac{\alpha  \kappa}{ 2IJ(J+1)}\frac{\mu_I}{\mu_N}\frac{1}{m_p}\left(F(F+1)-I(I+1)-J(J+1) \right) \int\limits_0^\infty dr r^{-2} G_{n\kappa}(r) F_{n\kappa}(r).
+\end{equation}
+%
+We need for n=2,3,...    2s, 2p(J=1/2, 3/2)   Z=6 and 7
+
+$\omega_0 =  |\delta E^{\rm HFS}_{2s,F=1}-\delta E^{\rm HFS}_{2s,F=0} |$
+
+%
+\begin{equation}
+\langle 1/2 \|  \mu\| 1/2 \rangle =\frac{2\sqrt{6}e}{3} \int\limits_0^\infty dr r G_{2s} (r) F_{2s}(r).
+\end{equation}
+%
+
+\begin{equation}
+\langle 1/2 ||  d || n,J_n\rangle   =  h(J_n) e  \int\limits_0^\infty dr r ( F_{2s} F_{n\kappa} (r) + G_{2s}(r) G_{n\kappa} (r) )   ,
+\end{equation}
+where $h(1/2)= 2/\sqrt{6}$ and $h(3/2)= 2/\sqrt{3}$. $n=2,3,...$  $J_n=1/2,3/2$ - p states
+
+
+
+\begin{equation}
+\langle n,J_n || (\gamma_5/i)\, \rho(\boldsymbol{r}) || 1/2\rangle  = \int\limits_0^\infty dr (F_{n} (r) G_{2s} (r)- G_n (r) F_{2s} (r  ) \rho(\boldsymbol{r})
+\end{equation}
+
+
+
+\begin{equation}
+\langle n,J_n || (\alpha/i) \rho (\boldsymbol{r})|| 1/2\rangle = \int\limits_{0}^{\infty} dr \, \rho(\boldsymbol{r})
+\left(
+\langle \kappa_n \| \sigma \| 1 \rangle
+G_{n\kappa}(r) F_{2s}(r) -\langle -\kappa_n \| \sigma \|-1 \rangle
+F_{n\kappa}(r) G_{2s}(r)
+\right).
+\label{reduced_alpha}
+\end{equation}
+
+Reduced matrix elements of the operator $\sigma$:
+
+%
+\begin{equation}
+\langle \kappa_a || \sigma || \kappa_b \rangle
+=
+\delta_{l_a l_b}
+(-1)^{l_a+\frac12+j_b+1}
+\sqrt{
+6(2j_a+1)(2j_b+1)
+}
+\begin{Bmatrix}
+\frac12 & j_a & l_a \\
+j_b & \frac12 & 1
+\end{Bmatrix},
+\label{eq:sigma_rme}
+\end{equation}
+%
+!!!! CHECK FORMULAE..  and signs..
+
+
+
+
+
+
+
+
+\end{widetext}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Theoretical simulation of the ICAS-beam experiment}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+A subtle but important point concerns the behavior of parity-violating
+optical effects in a resonant cavity. Since PNC optical rotation is a
+pseudoscalar proportional to $(\mathbf{s}_\gamma\!\cdot\!\mathbf{k})$,
+its sign changes upon reflection of the light wave, where
+$\mathbf{k}\rightarrow -\mathbf{k}$. As a result, in a simple linear
+cavity the PNC-induced phase shift accumulated during forward
+propagation is canceled by the contribution from the backward pass.
+
+This cancellation can be avoided by inserting a quarter-wave plate
+inside the cavity, which reverses the photon helicity between successive
+passes. In this configuration, the combined action of reflection and
+polarization transformation preserves the sign of the PNC observable,
+allowing the effect to accumulate coherently over many round trips in
+the cavity~\cite{Baranova77,Barkov88,Boug14}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusion}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In this paper, we investigated 
+
+\begin{acknowledgments}
+This work was supported by  ADD BASIS
+\end{acknowledgments}
+
+\begin{thebibliography}{99}
+
+\bibitem{Gin04}
+J. S. Ginges, V. V. Flambaum, Violations of fundamental symmetries in atoms and tests of unification theories of elementary particles, Phys. Rep. 397 (2004) 63.
+
+
+\bibitem{Der00}
+A. Derevianko, Reconciliation of the Measurement of Parity Nonconservation in Cs with the Standard Model, Phys. Rev. Lett. 85 (2000) 1618.
+
+\bibitem{John01}
+W. R. Johnson, I. Bednyakov, G. Soff, Vacuum-Polarization Corrections to the Parity-Nonconserving $6s-7s$ Transition Amplitude in ${}^{133}$Cs, Phys. Rev. Lett. 87 (2001) 233001.
+
+\bibitem{Kuch02}
+M. Yu. Kuchiev, V. V. Flambaum, QED Radiative Corrections to Parity Nonconservation in Heavy Atoms, Phys. Rev. Lett. 89 (2002) 283002.
+
+\bibitem{Mil02}
+A. I. Milstein, O. P. Sushkov, I. S. Terekhov, Radiative Corrections and Parity Nonconservation in Heavy Atoms, Phys. Rev. Lett. 89 (2002) 283003.
+
+\bibitem{Shab05}
+V. M. Shabaev, I. I. Tupitsyn, K. Pachucki, G. Plunien, V. A. Yerokhin, Radiative and correlation effects on the parity-nonconserving transition amplitude in heavy alkali-metal atoms, Phys. Rev. A 72 (2005) 062105.
+
+
+\bibitem{Bouch74}
+M. A. Bouchiat, C. Bouchiat, Parity violation induced by weak neutral currents in atomic physics, J. Phys. (Paris) 35 (1974) 899.
+
+\bibitem{Wood97}
+C. S. Wood, S. C. Bennett, D. Cho, B. P. Masterson, J. L. Robertson, C. E. Tanner, C. E. Wieman, Measurement~of parity nonconservation and an anapole moment in cesium, Science 275 (1997) 1759.
+
+\bibitem{Khrip74}
+I. B. Khriplovich, Possibility to Observe Parity Violation in Atomic Transitions, Sov. Phys. JETP Letters 20 (1974) 315.
+ %Zh. Eksp. Teor. Fiz., Pis'ma \textbf{20}, 686 (1974) 
+
+\bibitem{Bar78}
+L. M. Barkov, M. S. Zolotorev, Observation of Nonconservation of Parity in Atomic Transitions, Sov. Phys. JETP Letters 27 (1978) 357.
+
+\bibitem{Marciano90}
+W.~J.~Marciano and J.~L.~Rosner,
+Atomic parity violation as a probe of new physics,
+Phys. Rev. Lett. \textbf{65}, 2963 (1990);
+Erratum Phys. Rev. Lett. \textbf{68}, 898 (1992).
+
+
+\bibitem{Langacker09}
+P.~Langacker,
+The Physics of Heavy $Z^\prime$ Gauge Bosons,
+Rev. Mod. Phys. \textbf{81}, 1199 (2009).
+%
+\bibitem{Khrip91}
+I.~B.~Khriplovich, {\it Parity Nonconservation in Atomic Phenomena} (Gordon and Breach, London, 1991).
+%
+\bibitem{Gor74}
+V. G. Gorshkov, L. N. Labzowsky, Effects of parity nonconservation in heavy ions, Sov. Phys. JETP Lett. 19 (1974) 394.
+%
+\bibitem{Bond18}
+A. A. Bondarevskaya, D. V. Chubukov, E. A. Mistonova, K. N. Lyashchenko, O. Yu. Andreev, A. Surzhykov, L. N. Labzowsky, G. Plunien, D. Liesen, F. Bosch, Th. Stöhlker, Considerations towards the possibility of the observation of parity nonconservation in highly charged ions in storage rings, Physica Scripta 93 (2018) 025401. 
+%
+\bibitem{Pohl10}
+R.~Pohl \textit{et al.},
+Nature \textbf{466}, 213 (2010).
+%
+\bibitem{Antognini13}
+A.~Antognini \textit{et al.},
+Science \textbf{339}, 417 (2013).
+%
+\bibitem{Krauth21}
+J.~J.~Krauth \textit{et al.},
+Nature \textbf{589}, 527 (2021).
+%
+\bibitem{Antognini22}
+A.~Antognini, F.~Hagelstein, and V.~Pascalutsa,
+Annu. Rev. Nucl. Part. Sci. \textbf{72}, 389 (2022).
+%
+\bibitem{Safronova18}
+M.~S.~Safronova \textit{et al.},
+Rev. Mod. Phys. \textbf{90}, 025008 (2018).
+%
+\bibitem{Pachucki24}
+K.~Pachucki \textit{et al.},
+Rev. Mod. Phys. \textbf{96}, 015001 (2024).
+%
+\bibitem{Adkins24}
+G.~S.~Adkins and U.~D.~Jentschura,
+Phys. Rev. A \textbf{110}, 032816 (2024).
+%
+\bibitem{Ji18}
+C.~Ji \textit{et al.},
+J. Phys. G \textbf{45}, 093002 (2018).
+%
+\bibitem{Corringe15}
+T.~P.~Corringe and D.~W.~Hertzog,
+Prog. Part. Nucl. Phys. \textbf{84}, 73 (2015).
+%
+\bibitem{Strasser25}
+P.~Strasser \textit{et al.},
+Eur. Phys. J. D \textbf{79}, 20 (2025).
+%
+\bibitem{Faifman80}
+M.~P.~Faifman, S.~I.~Vinitsky, and D.~D.~Bakalov,
+Parity-violating effects in muonic atoms,
+Sov. Phys. JETP \textbf{52}, 1006 (1980).
+%
+\bibitem{FeinbergChen74}
+G.~Feinberg and M.~Y.~Chen,
+$2S$--$1S$ two-photon decay of muonic atoms and parity-violating neutral-current interactions,
+Phys. Rev. D \textbf{10}, 190 (1974).
+%
+\bibitem{Bern92}
+J.~Bernab\'eu, E.~de Rafael, and J.~Tar\'on,
+Parity-violating effects induced by new interactions in muonic atoms,
+Z. Phys. C \textbf{56}, 93 (1992).
+%
+\bibitem{McKeen12}
+D.~McKeen and M.~Pospelov,
+Testing new physics with muonic atoms,
+Phys. Rev. Lett. \textbf{108}, 263401 (2012).
+%
+\bibitem{Kanda22}
+S.~Kanda,
+Searches for new physics with muonic atoms,
+EPJ Web Conf. \textbf{262}, 01010 (2022).
+%
+\bibitem{Ponom73}
+L.~I.~Ponomarev,
+Exotic atoms,
+Annu. Rev. Nucl. Part. Sci. \textbf{23}, 395 (1973).
+%
+\bibitem{Adamczak01}
+A.~Adamczak and P.~Faifman,
+Population of the metastable 2S state in muonic hydrogen,
+Phys. Rev. A \textbf{64}, 012702 (2001).
+%
+\bibitem{Pohl13}
+R.~Pohl and A.~Antognini,
+Laser spectroscopy of muonic atoms and the proton radius puzzle,
+Annu. Rev. Nucl. Part. Sci. \textbf{63}, 175 (2013).
+%
+\bibitem{PDG20}
+P.~A.~Zyla \textit{et al.} (Particle Data Group),
+Review of Particle Physics,
+Prog. Theor. Exp. Phys. \textbf{2020}, 083C01 (2020).
+%
+\bibitem{Baev99}
+V.~M.~Baev, T.~Latz, and P.~E.~Toschek,
+Laser intracavity absorption spectroscopy,
+Appl. Phys. B \textbf{69}, 171 (1999).
+
+\bibitem{Boug14}
+L.~Bougas, G.~E.~Katsoprinakis, W.~von~Klitzing, and T.~P.~Rakitzis,
+Fundamentals of cavity-enhanced polarimetry for parity-nonconserving optical
+rotation measurements: Application to Xe, Hg, and I,
+Phys. Rev. A \textbf{89}, 052127 (2014).
+
+\bibitem{Dur10}
+M.~Durand, J.~Morville, and D.~Romanini,
+Shot-noise-limited measurement of sub--parts-per-trillion birefringence phase
+shift in a high-finesse cavity,
+Phys. Rev. A \textbf{82}, 031803 (2010).
+%
+\bibitem{Atoms19}
+D.~V.~Chubukov, L.~V.~Skripnikov, V.~N.~Kutuzov, S.~D.~Chekhovskoi, and
+L.~N.~Labzowsky,
+Optical rotation approach to search for the electric dipole moment of the
+electron,
+Atoms \textbf{7}, 56 (2019).
+%
+\bibitem{Chub17}
+D.~V.~Chubukov and L.~N.~Labzowsky,
+$\mathcal{P}$, $\mathcal{T}$-odd Faraday effect in intracavity absorption
+spectroscopy,
+Phys. Rev. A \textbf{96}, 052105 (2017).
+%
+\bibitem{Chub23}
+D.~V.~Chubukov, I.~A.~Aleksandrov, L.~V.~Skripnikov, and A.~N.~Petrov,
+Progress toward the $\mathcal{P},\mathcal{T}$-odd Faraday effect: Light absorption
+by atoms briefly interacting with a laser beam,
+Phys. Rev. A \textbf{108}, 053103 (2023).
+%
+\bibitem{Chekhovskoi23}
+S.~D.~Chekhovskoi, D.~V.~Chubukov, L.~V.~Skripnikov, A.~N.~Petrov, and
+L.~N.~Labzowsky,
+Possible experiment on the observation of the $\mathcal{P},\mathcal{T}$-odd
+Faraday effect in intracavity absorption spectroscopy: Statistics and systematic
+errors,
+Phys. Rev. A \textbf{108}, 052819 (2023).
+%
+\bibitem{Radzig85}
+A.~A.~Radzig and B.~M.~Smirnov,
+\emph{Reference Data on Atoms, Molecules, and Ions}
+(Springer, Berlin, 1985).
+%
+\bibitem{Stone05}
+N.~J.~Stone,
+Table of nuclear magnetic dipole and electric quadrupole moments,
+At. Data Nucl. Data Tables \textbf{90}, 75 (2005).
+%
+\bibitem{Ginges04}
+J.~S.~M.~Ginges and V.~V.~Flambaum,
+Phys. Rep. \textbf{397}, 63 (2004).
+%
+\bibitem{Khriplovich91}
+I.~B.~Khriplovich,
+\textit{Parity Nonconservation in Atomic Phenomena}
+(Gordon and Breach, 1991).
+%
+\bibitem{Chubukov20}
+D.~V.~Chubukov, L.~V.~Skripnikov, L.~N.~Labzowsky, and G.~Plunien, Nuclear Spin-Dependent Effects of Parity Nonconservation in Ortho-H$_2$, Symmetry \textbf{12}, 141 (2020).
+%
+\bibitem{Bond11}
+A. Bondarevskaya, A. Prozorov, L. Labzowsky, G. Plunien, D. Liesen, and F. Bosch, Theory of the polarization of highly charged ions in storage rings: Production, preservation, observation and application to the search for a violation of the fundamental symmetries, Phys. Rep. \textbf{507}, 1 (2011).
+%
+\bibitem{Porsev01}
+S.~G. Porsev and M.~G. Kozlov, Phys. Rev. A \textbf{64}, 064101 (2001).
+%
+\bibitem{Johnson03}
+W.~R. Johnson, M.~S. Safronova, and U.~I. Safronova, Phys. Rev. A \textbf{67}, 062106 (2003).
+%
+
+
+
+
+
+
+
+
+
+%
+\end{thebibliography}
+
+\end{document}
